@@ -4,21 +4,57 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
 
-  // const boardState = ['', '', '', '', '', '', '', '', ''];
+
+  const WINNING_COMBINATIONS: number[][] = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
 
   const [activeGameMode, setActiveGameMode] = useState<string>('twoPlayers');
 
   const [boardState, setBoardState] = useState<string[]>(['', '', '', '', '', '', '', '', '']);
 
-
-
-  const setUsername = () => {
-
-  }
+  const [currentPlayer, setCurrentPlayer] = useState<string>('X');
 
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
   }
+
+  // : number[] | null
+  const checkWin = (board: string[]) => {
+
+    for (const element of WINNING_COMBINATIONS) {
+
+      // console.log(combo)
+
+      // New way of assinging values from an array to variables
+      // First iteration: [0, 1, 2]
+      // second iteration: [3, 4, 5]
+      // third iteration: [6, 7, 8]
+      // fourth iteration: [0, 3, 6]
+      // fifth iteration: [1, 4, 7]
+      // sixth iteration: [2, 5, 8]
+      // seventh iteration: [0, 4, 8]
+      // eighth iteration: [2, 4, 6]
+
+      const [a, b, c] = element;
+
+      if (board[a] && (board[a] === board[b]) && (board[a] === board[c])) {
+        return element;
+      }
+
+
+
+
+    }
+    return null;
+  };
 
   const handleCellClick = (index: number) => {
 
@@ -27,11 +63,31 @@ export default function Home() {
     }
 
     const newBoardState = [...boardState];
-    newBoardState[index] = 'X';
 
+    newBoardState[index] = currentPlayer;
+    const oppositePlayer = currentPlayer === 'X' ? 'O' : 'X'
+
+    const winCombo = checkWin(newBoardState);
+
+    console.log('DID I WIN ????', winCombo)
+
+
+
+
+    setCurrentPlayer(oppositePlayer);
     setBoardState(newBoardState);
+
   }
 
+  const resetGame = () => {
+
+    const newEmptyArray = ['', '', '', '', '', '', '', '', ''] as any
+
+    setBoardState(newEmptyArray);
+
+    setCurrentPlayer('X');
+
+  }
 
 
 
@@ -50,10 +106,8 @@ export default function Home() {
           </h1>
 
 
-
-
           <button
-            onClick={setUsername}
+            onClick={() => console.log('Hello, this is consoleLog')}
             className="border-2 w-44 text-center p-2 rounded-xl bg-mauve-500 cursor-pointer hover:bg-mauve-600">
             <span>
               Set Username
@@ -77,10 +131,11 @@ export default function Home() {
             </button>
           </div>
           <div className=" flex flex-row ">
-            <button
-              className={`w-72 rounded-lg p-2 font-bold cursor-pointer bg-emerald-800`}>
-              Player's X turn
-            </button>
+            <div
+              className={`w-72 rounded-lg p-2 font-bold cursor-pointer
+              ${currentPlayer === 'X' ? 'bg-emerald-800' : 'bg-fuchsia-800'}`}>
+              {`Player's ${currentPlayer} turn`}
+            </div>
           </div>
           <div className=" flex flex-row ">
             <button
@@ -101,12 +156,15 @@ export default function Home() {
               </button>
             })}
           </div>
-
+          <div>
+            <button
+              onClick={resetGame}
+              className={`w-44 border-2 rounded-xl p-2 font-bold cursor-pointer bg-slate-700`}
+            >
+              Reset
+            </button>
+          </div>
         </div>
-
-
-
-
       </main>
     </div>
   );
