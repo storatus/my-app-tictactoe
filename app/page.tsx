@@ -22,43 +22,49 @@ export default function Home() {
 
   const [currentPlayer, setCurrentPlayer] = useState<string>('X');
 
+  const [isGameActive, setIsGameActive] = useState<boolean>(true);
+
+
+
+
+
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
   }
 
+
+  // const doCalculation = (receivedBoard: string[]) => {
+  //   console.log(receivedBoard, 'received board of strings')
+  //   return receivedBoard
+  // }
+
+  // const someResult = doCalculation(boardState);
+
+  // console.log(someResult)
+
+
+
   // : number[] | null
-  const checkWin = (board: string[]) => {
+  const checkWin = (boardState: string[]) => {
+
 
     for (const element of WINNING_COMBINATIONS) {
 
-      // console.log(combo)
+      const [a, b, c] = element; //element --> [0,1,2]
 
-      // New way of assinging values from an array to variables
-      // First iteration: [0, 1, 2]
-      // second iteration: [3, 4, 5]
-      // third iteration: [6, 7, 8]
-      // fourth iteration: [0, 3, 6]
-      // fifth iteration: [1, 4, 7]
-      // sixth iteration: [2, 5, 8]
-      // seventh iteration: [0, 4, 8]
-      // eighth iteration: [2, 4, 6]
-
-      const [a, b, c] = element;
-
-      if (board[a] && (board[a] === board[b]) && (board[a] === board[c])) {
+      if (boardState[a] && (boardState[a] === boardState[b]) && (boardState[a] === boardState[c])) {
         return element;
       }
-
-
-
-
     }
+
     return null;
   };
 
   const handleCellClick = (index: number) => {
 
+
     if (boardState[index] !== '') {
+      console.log(boardState, boardState[index], 'this is the value of the cell')
       return;
     }
 
@@ -68,11 +74,13 @@ export default function Home() {
     const oppositePlayer = currentPlayer === 'X' ? 'O' : 'X'
 
     const winCombo = checkWin(newBoardState);
+    console.log(winCombo, 'this is the win combo')
 
-    console.log('DID I WIN ????', winCombo)
-
-
-
+    // winCombo can be null
+    // winCombo can be an array
+    if (winCombo) {
+      setIsGameActive(false);
+    }
 
     setCurrentPlayer(oppositePlayer);
     setBoardState(newBoardState);
@@ -88,6 +96,22 @@ export default function Home() {
     setCurrentPlayer('X');
 
   }
+
+
+  const someArray = [1, 2, 3]
+
+
+
+
+  const returnedArray = someArray.map(el => {
+    const multiplied = el * 10
+    // console.log(multiplied)
+    return 'whatever'
+  })
+
+  // console.log(returnedArray)
+
+
 
 
 
