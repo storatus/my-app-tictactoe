@@ -1,7 +1,7 @@
 'use client'
 
 import { cn } from "cn";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
 
@@ -27,6 +27,9 @@ export default function Home() {
 
   const [winningCombo, setWinningCombo] = useState<number[] | null>(null);
 
+  const [scores, setScores] = useState<{ x: number, o: number, draw: number }>({ x: 0, o: 0, draw: 0 });
+
+  const [isHydrated, setIsHydrated] = useState(false);
 
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
@@ -62,12 +65,26 @@ export default function Home() {
     const winCombo = checkWin(newBoardState);
 
     if (winCombo) {
+
+
+
+      if (currentPlayer === 'X') {
+        setScores((prevScores) => {
+          return { ...prevScores, x: prevScores.x + 1 }
+        });
+      } else {
+        setScores((prevScores) => ({ ...prevScores, o: prevScores.o + 1 }));
+      }
+
       setWinningCombo(winCombo);
       setIsGameActive(false);
     }
 
     // Game Draw
     if (!newBoardState.includes('') && !winCombo) {
+
+      setScores((prevScores) => ({ ...prevScores, draw: prevScores.draw + 1 }));
+
       setIsGameActive(false);
     }
 
@@ -85,8 +102,38 @@ export default function Home() {
 
     setIsGameActive(true);
     setWinningCombo(null);
-
   }
+
+
+  useEffect(() => {
+    try {
+
+      const storedScores = localStorage.getItem("scores");
+      if (storedScores) {
+        const parsed = JSON.parse(storedScores);
+        setScores({
+          x: Number(parsed?.x) || 0,
+          o: Number(parsed?.o) || 0,
+          draw: Number(parsed?.draw) || 0,
+        });
+      }
+    } catch (err) {
+      console.error("Failed to read scores from localStorage:", err);
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    try {
+      localStorage.setItem("scores", JSON.stringify(scores));
+    } catch (err) {
+      console.error("Failed to save scores to localStorage:", err);
+    }
+  }, [scores, isHydrated]);
+
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -151,6 +198,11 @@ export default function Home() {
                 {boardState[index]}
               </button>
             })}
+          </div>
+          <div className="flex flex-row w-full">
+            <div className="w-1/3 flex-col flex"><span>X Wins:</span> <span>{scores.x}</span></div>
+            <div className="w-1/3 flex-col flex"><span>Draws:</span> <span>{scores.draw}</span></div>
+            <div className="w-1/3 flex-col flex"><span>O Wins:</span> <span>{scores.o}</span></div>
           </div>
           <div>
             <button
