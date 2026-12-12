@@ -135,6 +135,12 @@ export default function Home() {
   }, [scores, isHydrated]);
 
 
+  const getScorePercentage = (wins: number) => {
+    const totalScores = scores.x + scores.o + scores.draw;
+    return Math.round((wins / totalScores) * 100)
+  }
+
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
@@ -200,9 +206,22 @@ export default function Home() {
             })}
           </div>
           <div className="flex flex-row w-full">
-            <div className="w-1/3 flex-col flex"><span>X Wins:</span> <span>{scores.x}</span></div>
-            <div className="w-1/3 flex-col flex"><span>Draws:</span> <span>{scores.draw}</span></div>
-            <div className="w-1/3 flex-col flex"><span>O Wins:</span> <span>{scores.o}</span></div>
+            <div className="w-1/3 flex-col flex">
+              <span>X Wins:</span>
+              <span>{scores.x}</span>
+              <span>{getScorePercentage(scores.x)}%</span>
+            </div>
+            <div className="w-1/3 flex-col flex">
+              <span>Draws:</span>
+              <span>{scores.draw}</span>
+              <span>{getScorePercentage(scores.draw)}%</span>
+
+            </div>
+            <div className="w-1/3 flex-col flex">
+              <span>O Wins:</span>
+              <span>{scores.o}</span>
+              <span>{getScorePercentage(scores.o)}%</span>
+            </div>
           </div>
           <div>
             <button
