@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { cn } from "cn";
+import { useState } from "react";
 
 export default function Home() {
 
@@ -24,29 +25,15 @@ export default function Home() {
 
   const [isGameActive, setIsGameActive] = useState<boolean>(true);
 
-
-
+  const [winningCombo, setWinningCombo] = useState<number[] | null>(null);
 
 
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
   }
 
-
-  // const doCalculation = (receivedBoard: string[]) => {
-  //   console.log(receivedBoard, 'received board of strings')
-  //   return receivedBoard
-  // }
-
-  // const someResult = doCalculation(boardState);
-
-  // console.log(someResult)
-
-
-
   // : number[] | null
   const checkWin = (boardState: string[]) => {
-
 
     for (const element of WINNING_COMBINATIONS) {
 
@@ -62,9 +49,8 @@ export default function Home() {
 
   const handleCellClick = (index: number) => {
 
-
-    if (boardState[index] !== '') {
-      console.log(boardState, boardState[index], 'this is the value of the cell')
+    // || --> OR
+    if (boardState[index] !== '' || !isGameActive) {
       return;
     }
 
@@ -74,11 +60,9 @@ export default function Home() {
     const oppositePlayer = currentPlayer === 'X' ? 'O' : 'X'
 
     const winCombo = checkWin(newBoardState);
-    console.log(winCombo, 'this is the win combo')
 
-    // winCombo can be null
-    // winCombo can be an array
     if (winCombo) {
+      setWinningCombo(winCombo);
       setIsGameActive(false);
     }
 
@@ -89,36 +73,14 @@ export default function Home() {
 
   const resetGame = () => {
 
-    const newEmptyArray = ['', '', '', '', '', '', '', '', ''] as any
-
+    const newEmptyArray = ['', '', '', '', '', '', '', '', ''] as any;
     setBoardState(newEmptyArray);
-
     setCurrentPlayer('X');
 
+    setIsGameActive(true);
+    setWinningCombo(null);
+
   }
-
-
-  const someArray = [1, 2, 3]
-
-
-
-
-  const returnedArray = someArray.map(el => {
-    const multiplied = el * 10
-    // console.log(multiplied)
-    return 'whatever'
-  })
-
-  // console.log(returnedArray)
-
-
-
-
-
-
-
-
-
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -171,9 +133,13 @@ export default function Home() {
           {/* Here come the cells 3x3 */}
           <div className="grid grid-cols-3 gap-2">
             {boardState.map((item, index) => {
+
+              const isWinningComboCell = winningCombo?.includes(index);
               return <button
                 key={index}
-                className="w-40 h-40 border-2 rounded-xl p-2 font-bold cursor-pointer"
+                className={cn("w-40 h-40 border-2 rounded-xl p-2 font-bold cursor-pointer bg-cell",
+                  !isGameActive && 'bg-red-500',
+                  isWinningComboCell && 'bg-green-500')}
                 onClick={() => handleCellClick(index)}
               >
                 {boardState[index]}
