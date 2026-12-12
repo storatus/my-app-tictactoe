@@ -137,7 +137,16 @@ export default function Home() {
 
   const getScorePercentage = (wins: number) => {
     const totalScores = scores.x + scores.o + scores.draw;
+
+    if (totalScores === 0) {
+      return 0;
+    }
+
     return Math.round((wins / totalScores) * 100)
+  }
+
+  const resetScore = () => {
+    setScores({ x: 0, o: 0, draw: 0 });
   }
 
 
@@ -223,12 +232,18 @@ export default function Home() {
               <span>{getScorePercentage(scores.o)}%</span>
             </div>
           </div>
-          <div>
+          <div className="gap-2 flex flex-row">
             <button
               onClick={resetGame}
-              className={`w-44 border-2 rounded-xl p-2 font-bold cursor-pointer bg-slate-700`}
+              className={`w-44  rounded-xl p-2 font-bold cursor-pointer bg-slate-700`}
             >
               Reset
+            </button>
+            <button
+              onClick={resetScore}
+              className={`w-44 rounded-xl p-2 font-bold cursor-pointer bg-slate-700`}
+            >
+              Reset Score
             </button>
           </div>
         </div>
