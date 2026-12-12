@@ -31,6 +31,10 @@ export default function Home() {
 
   const [isHydrated, setIsHydrated] = useState(false);
 
+  const [isUserNameModalOpen, setIsUserNameModalOpen] = useState(false)
+
+  const [userNames, setUserNames] = useState({ x: 'X', o: 'O' })
+
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
   }
@@ -161,7 +165,7 @@ export default function Home() {
 
 
           <button
-            onClick={() => console.log('Hello, this is consoleLog')}
+            onClick={() => setIsUserNameModalOpen(true)}
             className="border-2 w-44 text-center p-2 rounded-xl bg-mauve-500 cursor-pointer hover:bg-mauve-600">
             <span>
               Set Username
@@ -245,6 +249,34 @@ export default function Home() {
             >
               Reset Score
             </button>
+          </div>
+        </div>
+
+        <div className={`
+          absolute inset-0 flex items-center justify-center
+          ${isUserNameModalOpen ? 'visible' : 'invisible'}
+        `}>
+
+          <div className="w-1/2 h-1/2 bg-slate-700 rounded-xl">
+            <div className="flex flex-row justify-end p-2">
+              <button
+                className="cursor-pointer hover:opacity-80 text-2xl"
+                onClick={() => setIsUserNameModalOpen(false)}>X</button>
+            </div>
+            <div className="flex items-center justify-center text-black flex-col space-y-6">
+              <div className="flex-col flex space-y-2">
+                <span className="text-white">Username X:</span>
+                <input
+                  className="bg-white rounded-md p-2"
+                  type="text" placeholder="Enter username X" />
+              </div>
+              <div className="flex-col flex space-y-2">
+                <span className="text-white">Username O:</span>
+                <input
+                  className="bg-white rounded-md p-2"
+                  type="text" placeholder="Enter username O" />
+              </div>
+            </div>
           </div>
         </div>
       </main>
