@@ -6,6 +6,7 @@ export default {
         extend: {
             colors: {
                 'cell': '#0f3460',
+                "cell-light": "#1a4a7a"
             }
         },
     },

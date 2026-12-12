@@ -131,15 +131,15 @@ export default function Home() {
           </div>
 
           {/* Here come the cells 3x3 */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-1">
             {boardState.map((item, index) => {
 
               const isWinningComboCell = winningCombo?.includes(index);
               return <button
                 key={index}
-                className={cn("w-40 h-40 border-2 rounded-xl p-2 font-bold cursor-pointer bg-cell",
-                  !isGameActive && 'bg-red-500',
-                  isWinningComboCell && 'bg-green-500')}
+                className={cn("w-40 h-40 rounded-sm p-2 font-bold cursor-pointer bg-cell hover:bg-cell-light",
+                  !isGameActive && 'bg-red-500 hover:bg-red-400',
+                  isWinningComboCell && 'bg-green-500 hover:bg-green-400')}
                 onClick={() => handleCellClick(index)}
               >
                 {boardState[index]}
