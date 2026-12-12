@@ -66,6 +66,12 @@ export default function Home() {
       setIsGameActive(false);
     }
 
+    // Game Draw
+    if (!newBoardState.includes('') && !winCombo) {
+      setIsGameActive(false);
+    }
+
+
     setCurrentPlayer(oppositePlayer);
     setBoardState(newBoardState);
 
