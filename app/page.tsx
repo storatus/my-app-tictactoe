@@ -34,7 +34,7 @@ export default function Home() {
   const [isHydrated, setIsHydrated] = useState(false);
 
 
-  const [userNames, setUserNames] = useState({ x: 'X', o: 'O' })
+
 
   const setGameMode = (mode: string) => {
     setActiveGameMode(mode);
@@ -70,9 +70,6 @@ export default function Home() {
     const winCombo = checkWin(newBoardState);
 
     if (winCombo) {
-
-
-
       if (currentPlayer === 'X') {
         setScores((prevScores) => {
           return { ...prevScores, x: prevScores.x + 1 }
@@ -139,17 +136,6 @@ export default function Home() {
     }
   }, [scores, isHydrated]);
 
-
-  const getScorePercentage = (wins: number) => {
-    const totalScores = scores.x + scores.o + scores.draw;
-
-    if (totalScores === 0) {
-      return 0;
-    }
-
-    return Math.round((wins / totalScores) * 100)
-  }
-
   const resetScore = () => {
     setScores({ x: 0, o: 0, draw: 0 });
   }
@@ -157,6 +143,15 @@ export default function Home() {
   const [isUserNameModalOpen, setIsUserNameModalOpen] = useState(false)
 
 
+  const [userNames, setUserNames] = useState({ x: 'X', o: 'O' })
+
+  const getUserName = (player: string): string => {
+    if (player === 'X') {
+      return userNames.x;
+    } else {
+      return userNames.o;
+    }
+  }
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -196,7 +191,7 @@ export default function Home() {
             <div
               className={`w-72 rounded-lg p-2 font-bold cursor-pointer
               ${currentPlayer === 'X' ? 'bg-emerald-800' : 'bg-fuchsia-800'}`}>
-              {`Player's ${currentPlayer} turn`}
+              {`Player's ${getUserName(currentPlayer)} turn`}
             </div>
           </div>
           <div className=" flex flex-row ">
@@ -227,10 +222,9 @@ export default function Home() {
           <div className="flex flex-row w-full">
 
             <ScoreCard
-              title="X Wins:"
+              title={`${getUserName('X')} Wins:`}
               scores={scores}
               playerScore={scores.x}
-
             />
 
             <ScoreCard
@@ -240,7 +234,7 @@ export default function Home() {
             />
 
             <ScoreCard
-              title="O Wins:"
+              title={`${getUserName('O')} Wins:`}
               scores={scores}
               playerScore={scores.o}
             />
@@ -265,6 +259,8 @@ export default function Home() {
         </div>
 
         <NameModal
+          userNames={userNames}
+          setUserNames={setUserNames}
           isModalOpen={isUserNameModalOpen}
           setIsModalOpen={setIsUserNameModalOpen}
         />

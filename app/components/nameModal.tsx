@@ -1,14 +1,25 @@
 'use client'
 
 interface NameModalProps {
+    userNames: { x: string, o: string };
+    setUserNames: (value: { x: string, o: string }) => void;
+
     isModalOpen: boolean;
     setIsModalOpen: (value: boolean) => void;
 }
 
-export default function NameModal({ isModalOpen, setIsModalOpen }: NameModalProps) {
+export default function NameModal({ userNames, setUserNames, isModalOpen, setIsModalOpen }: NameModalProps) {
 
     const closeNameModal = () => {
         setIsModalOpen(false);
+    }
+
+    const handleUserNameChange = (e: React.ChangeEvent<HTMLInputElement>, player: 'x' | 'o') => {
+        setUserNames({ ...userNames, [player]: e.target.value });
+    }
+
+    const handleSaveNames = () => {
+        closeNameModal();
     }
 
     return (
@@ -25,17 +36,29 @@ export default function NameModal({ isModalOpen, setIsModalOpen }: NameModalProp
                 </div>
                 <div className="flex items-center justify-center text-black flex-col space-y-6">
                     <div className="flex-col flex space-y-2">
-                        <span className="text-white">Username X:</span>
+                        <span className="text-white">Username {userNames.x}:</span>
                         <input
+                            value={userNames.x}
+                            onChange={(e) => handleUserNameChange(e, 'x')}
                             className="bg-white rounded-md p-2"
-                            type="text" placeholder="Enter username X" />
+                            type="text" placeholder={`Enter username ${userNames.x}`} />
                     </div>
                     <div className="flex-col flex space-y-2">
-                        <span className="text-white">Username O:</span>
+                        <span className="text-white">Username {userNames.o}:</span>
                         <input
+                            value={userNames.o}
+                            onChange={(e) => handleUserNameChange(e, 'o')}
                             className="bg-white rounded-md p-2"
-                            type="text" placeholder="Enter username O" />
+                            type="text" placeholder={`Enter username ${userNames.o}`} />
                     </div>
+                </div>
+                <div className="flex items-center justify-center mt-6">
+                    <button
+                        onClick={handleSaveNames}
+                        className="w-44 text-center p-2 rounded-xl bg-mauve-500 cursor-pointer hover:bg-mauve-600"
+                    >
+                        Save Names
+                    </button>
                 </div>
             </div>
         </div>
