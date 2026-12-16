@@ -2,6 +2,8 @@
 
 import { cn } from "cn";
 import { useEffect, useState } from "react";
+import NameModal from "./components/nameModal";
+import ScoreCard from "./components/scoreCard";
 
 export default function Home() {
 
@@ -31,7 +33,6 @@ export default function Home() {
 
   const [isHydrated, setIsHydrated] = useState(false);
 
-  const [isUserNameModalOpen, setIsUserNameModalOpen] = useState(false)
 
   const [userNames, setUserNames] = useState({ x: 'X', o: 'O' })
 
@@ -153,6 +154,9 @@ export default function Home() {
     setScores({ x: 0, o: 0, draw: 0 });
   }
 
+  const [isUserNameModalOpen, setIsUserNameModalOpen] = useState(false)
+
+
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -218,24 +222,32 @@ export default function Home() {
               </button>
             })}
           </div>
-          <div className="flex flex-row w-full">
-            <div className="w-1/3 flex-col flex">
-              <span>X Wins:</span>
-              <span>{scores.x}</span>
-              <span>{getScorePercentage(scores.x)}%</span>
-            </div>
-            <div className="w-1/3 flex-col flex">
-              <span>Draws:</span>
-              <span>{scores.draw}</span>
-              <span>{getScorePercentage(scores.draw)}%</span>
 
-            </div>
-            <div className="w-1/3 flex-col flex">
-              <span>O Wins:</span>
-              <span>{scores.o}</span>
-              <span>{getScorePercentage(scores.o)}%</span>
-            </div>
+
+          <div className="flex flex-row w-full">
+
+            <ScoreCard
+              title="X Wins:"
+              scores={scores}
+              playerScore={scores.x}
+
+            />
+
+            <ScoreCard
+              title="Draw:"
+              scores={scores}
+              playerScore={scores.draw}
+            />
+
+            <ScoreCard
+              title="O Wins:"
+              scores={scores}
+              playerScore={scores.o}
+            />
           </div>
+
+
+
           <div className="gap-2 flex flex-row">
             <button
               onClick={resetGame}
@@ -252,33 +264,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div className={`
-          absolute inset-0 flex items-center justify-center
-          ${isUserNameModalOpen ? 'visible' : 'invisible'}
-        `}>
-
-          <div className="w-1/2 h-1/2 bg-slate-700 rounded-xl">
-            <div className="flex flex-row justify-end p-2">
-              <button
-                className="cursor-pointer hover:opacity-80 text-2xl"
-                onClick={() => setIsUserNameModalOpen(false)}>X</button>
-            </div>
-            <div className="flex items-center justify-center text-black flex-col space-y-6">
-              <div className="flex-col flex space-y-2">
-                <span className="text-white">Username X:</span>
-                <input
-                  className="bg-white rounded-md p-2"
-                  type="text" placeholder="Enter username X" />
-              </div>
-              <div className="flex-col flex space-y-2">
-                <span className="text-white">Username O:</span>
-                <input
-                  className="bg-white rounded-md p-2"
-                  type="text" placeholder="Enter username O" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <NameModal
+          isModalOpen={isUserNameModalOpen}
+          setIsModalOpen={setIsUserNameModalOpen}
+        />
       </main>
     </div>
   );
