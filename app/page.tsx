@@ -55,22 +55,33 @@ export default function Home() {
     return null;
   };
 
-  const handleCellClick = (index: number) => {
+  const makeAIMove = (newBoardState: string[]) => {
 
-    // || --> OR
-    if (boardState[index] !== '' || !isGameActive) {
-      return;
-    }
+    const emptyIndices = newBoardState
+      .map((val, idx) => (val === '' ? idx : null))
+      .filter(val => val !== null);
 
-    const newBoardState = [...boardState];
 
-    newBoardState[index] = currentPlayer;
-    const oppositePlayer = currentPlayer === 'X' ? 'O' : 'X'
+    if (emptyIndices.length === 0 || !isGameActive) return;
+    // Random AI Choice
+    const randomIndex = Math.floor(Math.random() * emptyIndices.length);
+    const chosenIndex = emptyIndices[randomIndex];
+
+    makeMove(chosenIndex, 'O', newBoardState)
+
+    // console.log(chosenIndex, 'chosenIndex')
+    // handleCellClick(chosenIndex)
+  }
+
+
+  const makeMove = (index: number, player: string, newBoardState: string[]) => {
+    newBoardState[index] = player;
+    const oppositePlayer = player === 'X' ? 'O' : 'X'
 
     const winCombo = checkWin(newBoardState);
 
     if (winCombo) {
-      if (currentPlayer === 'X') {
+      if (player === 'X') {
         setScores((prevScores) => {
           return { ...prevScores, x: prevScores.x + 1 }
         });
@@ -84,15 +95,29 @@ export default function Home() {
 
     // Game Draw
     if (!newBoardState.includes('') && !winCombo) {
-
       setScores((prevScores) => ({ ...prevScores, draw: prevScores.draw + 1 }));
-
       setIsGameActive(false);
     }
 
 
     setCurrentPlayer(oppositePlayer);
     setBoardState(newBoardState);
+  }
+
+  const handleCellClick = (index: number) => {
+    const newBoardState = [...boardState];
+
+    if (boardState[index] !== '' || !isGameActive) {
+      return;
+    }
+
+    makeMove(index, currentPlayer, newBoardState)
+
+    if (activeGameMode === 'cpu' && currentPlayer === 'X') {
+      setTimeout(() => {
+        makeAIMove(newBoardState)
+      }, 500)
+    }
 
   }
 
